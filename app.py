@@ -56,10 +56,10 @@ def merge():
             "-loop", "1", "-i", src_photo,
             "-i", src_audio,
             "-t", ("%g" % seconds),
-            "-r", "10",
-            "-vf", "scale=1280:1280:force_original_aspect_ratio=decrease,"
+            "-r", "5",
+            "-vf", "scale=720:720:force_original_aspect_ratio=decrease,"
                    "scale=trunc(iw/2)*2:trunc(ih/2)*2",
-            "-c:v", "libx264", "-preset", "veryfast", "-pix_fmt", "yuv420p",
+            "-c:v", "libx264", "-preset", "ultrafast", "-tune", "stillimage", "-pix_fmt", "yuv420p",
             "-c:a", "aac", "-b:a", "128k",
             "-shortest", "-movflags", "+faststart",
             out,
