@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: saveme-merge
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn -w 1 -k gthread --threads 4 -t 300 app:app
